@@ -1,5 +1,7 @@
 """Check domains from a text file and remove invalid ones."""
 
+# NOT WORKING
+
 import re
 import socket
 from concurrent.futures import ThreadPoolExecutor
