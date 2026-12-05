@@ -1,6 +1,6 @@
 
 """
-Creates a combined text file of blocklist filters every 5 hours using GitHub actions.
+Creates a combined text file of blocklist filters every hour using GitHub actions.
 """
 
 # Downloads in parallel and then combines cosmetic filter lists into one text file.
@@ -20,8 +20,12 @@ import threading
 import time
 import urllib.request
 import sys
+import validators
 
 start = time.perf_counter()
+
+def is_domain(line: str) -> bool:
+    return validators.domain(line) is True
 
 def datetime_sydney() -> str:
     """
@@ -300,7 +304,8 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
                 # not '.' not in LINE and
                 # Checks length of the maximum length for a fully
                 # qualified domain name (FQDN)
-                (len(LINE) < 265)
+                (len(LINE) < 265) and
+                is_domain(LINE)
             )
 )
 
