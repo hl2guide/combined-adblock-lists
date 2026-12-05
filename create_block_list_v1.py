@@ -25,6 +25,7 @@ import validators
 start = time.perf_counter()
 
 def is_domain(line: str) -> bool:
+    """ Returns a boolean for if a domain is in a valid format. """
     return validators.domain(line) is True
 
 def datetime_sydney() -> str:
