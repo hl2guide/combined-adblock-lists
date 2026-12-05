@@ -1,6 +1,6 @@
 
 """
-Creates a combined text file of cosmetic filter every 6 hours using GitHub actions.
+Creates a combined text file of cosmetic filter every hour using GitHub actions.
 """
 
 # Downloads in parallel and then combines cosmetic filter lists into one text file.
