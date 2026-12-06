@@ -305,8 +305,8 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
                 # not '.' not in LINE and
                 # Checks length of the maximum length for a fully
                 # qualified domain name (FQDN)
-                (len(LINE) < 265) and
-                is_domain(LINE)
+                (len(LINE) < 265) # and
+                # is_domain(LINE)
             )
 )
 
