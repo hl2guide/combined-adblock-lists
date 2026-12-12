@@ -346,8 +346,11 @@ for LINE in LINES:
         #LINE = LINE.strip()
         # Formats 0.0.0.0 rules to adblock rules
         LINE = LINE.replace("0.0.0.0 ", "||")
+        # Prefix
         LINE = "||" + LINE
         LINE = LINE.replace("||||","||") # Testing 2026-12-12 19:37:56 +11:00
+        # Suffix
+        LINE = LINE + '^'
         # line = line + "||"
         #LINE = f"{PREFIX}{LINE}{SUFFIX}"  # Testing 2026-12-12 19:37:56 +11:00
         #LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
