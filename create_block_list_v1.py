@@ -25,14 +25,14 @@ import whois
 
 start = time.perf_counter()
 
-def is_registered(domain: str) -> bool:
-    domain = domain.removeprefix("||")
-    domain = domain.removesuffix("^")
-    try:
-        w = whois.whois(domain)
-        return bool(w.domain_name)
-    except Exception:
-        return False
+# def is_registered(domain: str) -> bool:
+#     domain = domain.removeprefix("||")
+#     domain = domain.removesuffix("^")
+#     try:
+#         w = whois.whois(domain)
+#         return bool(w.domain_name)
+#     except Exception:
+#         return False
 
 def is_domain(domain: str) -> bool:
     """ Returns a boolean for if a domain is in a valid format. """
