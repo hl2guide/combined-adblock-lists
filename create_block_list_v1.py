@@ -282,11 +282,11 @@ URLS = TESTING_URLS
 # Sorts the combined list of URLs : 2026-03-05 15:46:19 +1100
 URLS = sorted(URLS)
 PREFIX = "||"
-SUFFIC = "^"
+SUFFIX = "^"
 
-# Adds prefix and suffix if not already present : 2026-12-12 19:14:25 +11:00
-URLS = ["||" + url if not url.startswith("||") else url for url in URLS]
-URLS = [url + "^" if not url.endswith("^") else url for url in URLS]
+# Adds prefix and suffix if not already present : 2026-12-12 19:26:53 +11:00
+URLS = [u if u.startswith(PREFIX) else PREFIX + u for u in URLS]
+URLS = [u if u.endswith(SUFFIX) else u + SUFFIX for u in URLS]
 
 FILTER_LISTS = []
 
