@@ -301,7 +301,7 @@ print("Combining and cleaning lists..")
 SKIP_PREFIXES = (
     "!", "#", "%", "&", "-", "@@",
     "[Adblock Plus", "[uBlock",
-    "\ufeff", "мв", "*", "/^",
+    "\ufeff", "мв", "*", "/^", ".",
 )
 
 LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
@@ -347,7 +347,7 @@ for LINE in LINES:
         # Formats 0.0.0.0 rules to adblock rules
         LINE = LINE.replace("0.0.0.0 ", "||")
         # line = line + "||"
-        #LINE = PREFIX + LINE + SUFFIX # Testing 2026-12-12 19:37:56 +11:00
+        LINE = f"{PREFIX}{LINE}{SUFFIX}"  # Testing 2026-12-12 19:37:56 +11:00
         #LINE = LINE.replace("||||","||") # Testing 2026-12-12 19:37:56 +11:00
         #LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
         #LINE = LINE + "\n\r"
