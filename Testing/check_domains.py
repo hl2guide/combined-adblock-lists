@@ -3,6 +3,8 @@
 Checks a large list of domains concurrently and write only the "successful"
 ones to a plain-text file (one domain per line).
 
+2026-12-12 17:31:42 +11:00
+
 Progress messages are printed every 10,000 domains completed.
 
 Examples:
