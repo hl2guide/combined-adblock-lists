@@ -350,7 +350,8 @@ for LINE in LINES:
         LINE = PREFIX + LINE + SUFFIX # Testing 2026-12-12 19:37:56 +11:00
         LINE = LINE.replace("||||","||") # Testing 2026-12-12 19:37:56 +11:00
         LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
-        LINE = LINE.strip()
+        LINE = LINE + "\n\r"
+        # LINE = LINE.strip()
         SEEN.add(LINE)
         # 3 lines were here.. (|| related)
         UNIQUE_LINES.append(LINE)
