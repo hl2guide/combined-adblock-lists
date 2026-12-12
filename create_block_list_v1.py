@@ -281,12 +281,6 @@ URLS = TESTING_URLS
 
 # Sorts the combined list of URLs : 2026-03-05 15:46:19 +1100
 URLS = sorted(URLS)
-PREFIX = "||"
-SUFFIX = "^"
-
-# Adds prefix and suffix if not already present : 2026-12-12 19:26:53 +11:00
-URLS = [u if u.startswith(PREFIX) else PREFIX + u for u in URLS]
-URLS = [u if u.endswith(SUFFIX) else u + SUFFIX for u in URLS]
 
 FILTER_LISTS = []
 
@@ -339,6 +333,10 @@ with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
     LINES = f.readlines()
 # Sorts in ascending (A to Z) order
 LINES.sort()
+
+PREFIX = "||"
+SUFFIX = "^"
+
 # Keeps only seen lines (removes duplicates)
 # Use a set to track seen lines and preserve order
 SEEN = set()
@@ -348,7 +346,9 @@ for LINE in LINES:
         # Formats 0.0.0.0 rules to adblock rules
         LINE = LINE.replace("0.0.0.0 ", "||")
         # line = line + "||"
-        # line = line.replace("||||","||")
+        LINE = PREFIX + LINE + SUFFIX # Testing 2026-12-12 19:37:56 +11:00
+        LINE = LINE.replace("||||","||") # Testing 2026-12-12 19:37:56 +11:00
+        LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
         SEEN.add(LINE)
         # 3 lines were here.. (|| related)
         UNIQUE_LINES.append(LINE)
