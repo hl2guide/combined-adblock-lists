@@ -1,3 +1,6 @@
+# 2026-12-12
+- Fixed some domains being plain (resulted in not blocking subdomains)
+
 # 2026-11-07
 - Changed commits to hourly run schedule
 
