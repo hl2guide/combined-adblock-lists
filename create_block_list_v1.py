@@ -315,7 +315,7 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
                 not LINE.startswith("*") and
                 not LINE.startswith("/^") and
                 is_domain(LINE) and
-                is_registered(LINE) and
+                # is_registered(LINE) and
                 # Checks for invalid rules [new section: testing]
                 (len(LINE) > 5 and '.' in LINE) and
                 # not '.' not in LINE and
