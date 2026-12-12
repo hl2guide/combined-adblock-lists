@@ -3,8 +3,8 @@
 Splits a combined text file of blocklist filters.
 """
 
-# Version 1.0.1
-# Edited: 2026-07-03 13:39:10 +10:00
+# Version 1.0.2
+# Edited: 2026-12-12 18:18:08 +11:00
 
 # Generated using AI (duck.ai)
 # Tested on local PC and on GitHub
@@ -19,21 +19,21 @@ def split_file_by_size(filename, chunk_size_mb=47):
     """
     chunk_size = chunk_size_mb * 1024 * 1024  # Convert MB to bytes
     file_number = 0
+    current_size = 0
 
     with open(filename, 'rb') as f_in:
-        while True:
-            chunk = f_in.read(chunk_size)
-            if not chunk:
-                break
-
-            # Create output filename with 3-digit numbering (e.g., .000, .001)
-            out_filename = f"{filename}_{file_number:03d}.txt"
-
-            with open(out_filename, 'wb') as f_out:
-                f_out.write(chunk)
-
-            print(f"Created {out_filename} ({len(chunk)} bytes)")
-            file_number += 1
+        f_out = open(f"{filename}_{file_number:03d}.txt", 'wb')
+        for line in f_in:
+            if current_size + len(line) > chunk_size and current_size > 0:
+                f_out.close()
+                print(f"Created {f_out.name} ({current_size} bytes)")
+                file_number += 1
+                f_out = open(f"{filename}_{file_number:03d}.txt", 'wb')
+                current_size = 0
+            f_out.write(line)
+            current_size += len(line)
+        f_out.close()
+        print(f"Created {f_out.name} ({current_size} bytes)")
 
 # Usage
 BLOCKLIST_COMBINED = 'blocklist_combined_filterlist.txt'
