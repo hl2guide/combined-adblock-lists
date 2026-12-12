@@ -352,6 +352,7 @@ for LINE in LINES:
         # Suffix
         LINE = LINE + '^\n'
         LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
+        LINE = LINE.replace("^||","||") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
         # line = line + "||"
         #LINE = f"{PREFIX}{LINE}{SUFFIX}"  # Testing 2026-12-12 19:37:56 +11:00
         #LINE = LINE + "\n\r"
