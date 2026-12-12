@@ -274,7 +274,7 @@ print('Starting Filter List downloads..')
 # How many threads should run in parallel?
 # NUM_WORKERS = 24
 # TESTING MORE WORKERS
-NUM_WORKERS = 40
+NUM_WORKERS = 80
 
 # Combines the URL lists to one list of URLs
 URLS = TESTING_URLS
@@ -297,23 +297,20 @@ COMBINED = all_text
 print()
 print("Combining and cleaning lists..")
 # COMBINED = "\n".join(FILTER_LISTS)
+
+SKIP_PREFIXES = (
+    "!", "#", "%", "&", "-", "@@",
+    "[Adblock Plus", "[uBlock",
+    "\ufeff", "мв", "*", "/^",
+)
+
 LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
+
             if (
                 LINE.strip() and
-                # Skips lines that are allow rules or comments
-                not LINE.startswith("!") and
-                not LINE.startswith("! Search Results") and
-                not LINE.startswith("#") and
-                not LINE.startswith("%") and
-                not LINE.startswith("&") and
-                not LINE.startswith("-") and
-                not LINE.startswith("@@") and
-                not LINE.startswith("[Adblock Plus") and
-                not LINE.startswith("[uBlock") and
-                not LINE.startswith("﻿") and
-                not LINE.startswith("мв") and
-                not LINE.startswith("*") and
-                not LINE.startswith("/^") and
+                ("||" + LINE if not LINE.startswith("||") else LINE) and
+                (LINE + "^" if not LINE.endswith("^") else LINE) and
+                not LINE.startswith(SKIP_PREFIXES) and
                 is_domain(LINE) and
                 # is_registered(LINE) and
                 # Checks for invalid rules [new section: testing]
