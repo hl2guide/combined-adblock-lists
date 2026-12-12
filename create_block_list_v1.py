@@ -21,7 +21,7 @@ import time
 import urllib.request
 import sys
 import validators
-import whois
+# import whois
 
 start = time.perf_counter()
 
