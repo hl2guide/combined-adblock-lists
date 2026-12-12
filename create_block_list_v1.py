@@ -343,7 +343,7 @@ SEEN = set()
 UNIQUE_LINES = []
 for LINE in LINES:
     if LINE not in SEEN:
-        LINE = LINE.strip()
+        #LINE = LINE.strip()
         # Formats 0.0.0.0 rules to adblock rules
         LINE = LINE.replace("0.0.0.0 ", "||")
         # line = line + "||"
