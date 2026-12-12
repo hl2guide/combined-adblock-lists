@@ -281,6 +281,12 @@ URLS = TESTING_URLS
 
 # Sorts the combined list of URLs : 2026-03-05 15:46:19 +1100
 URLS = sorted(URLS)
+PREFIX = "||"
+SUFFIC = "^"
+
+# Adds prefix and suffix if not already present : 2026-12-12 19:14:25 +11:00
+URLS = ["||" + url if not url.startswith("||") else url for url in URLS]
+URLS = [url + "^" if not url.endswith("^") else url for url in URLS]
 
 FILTER_LISTS = []
 
@@ -308,8 +314,6 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
 
             if (
                 LINE.strip() and
-                ("||" + LINE if not LINE.startswith("||") else LINE) and
-                (LINE + "^" if not LINE.endswith("^") else LINE) and
                 not LINE.startswith(SKIP_PREFIXES) and
                 is_domain(LINE) and
                 # is_registered(LINE) and
