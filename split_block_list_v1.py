@@ -44,7 +44,7 @@ def split_file_by_size(filename, chunk_size_mb=47):
 
 # Usage
 BLOCKLIST_COMBINED = 'blocklist_combined_filterlist.txt'
-split_file_by_size(BLOCKLIST_COMBINED, 47)
+split_file_by_size(BLOCKLIST_COMBINED, 40)
 
 try:
     os.remove(BLOCKLIST_COMBINED)
