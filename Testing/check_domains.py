@@ -44,6 +44,8 @@ def load_domains(path: str) -> list[str]:
     text = Path(path).read_text(encoding="utf-8", errors="replace")
     for raw in text.splitlines():
         d = raw.strip().lower()
+        d = d.removeprefix("||")
+        d = d.removesuffix("^")
         if not d or d.startswith("#"):
             continue
 
