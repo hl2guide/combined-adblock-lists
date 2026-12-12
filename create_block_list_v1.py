@@ -309,7 +309,7 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
             if (
                 LINE.strip() and
                 not LINE.startswith(SKIP_PREFIXES) and
-                is_domain(LINE) and
+                # is_domain(LINE) and
                 # is_registered(LINE) and
                 # Checks for invalid rules [new section: testing]
                 (len(LINE) > 5 and '.' in LINE) and
