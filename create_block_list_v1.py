@@ -343,12 +343,14 @@ SEEN = set()
 UNIQUE_LINES = []
 for LINE in LINES:
     if LINE not in SEEN:
+        LINE = LINE.strip()
         # Formats 0.0.0.0 rules to adblock rules
         LINE = LINE.replace("0.0.0.0 ", "||")
         # line = line + "||"
         LINE = PREFIX + LINE + SUFFIX # Testing 2026-12-12 19:37:56 +11:00
         LINE = LINE.replace("||||","||") # Testing 2026-12-12 19:37:56 +11:00
         LINE = LINE.replace("^^","^") # Testing 2026-12-12 19:37:56 +11:00 (Dec 12)
+        LINE = LINE.strip()
         SEEN.add(LINE)
         # 3 lines were here.. (|| related)
         UNIQUE_LINES.append(LINE)
