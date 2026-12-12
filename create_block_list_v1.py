@@ -26,15 +26,19 @@ import whois
 start = time.perf_counter()
 
 def is_registered(domain: str) -> bool:
+    domain = domain.removeprefix("||")
+    domain = domain.removesuffix("^")
     try:
         w = whois.whois(domain)
         return bool(w.domain_name)
     except Exception:
         return False
 
-def is_domain(line: str) -> bool:
+def is_domain(domain: str) -> bool:
     """ Returns a boolean for if a domain is in a valid format. """
-    return validators.domain(line) is True
+    domain = domain.removeprefix("||")
+    domain = domain.removesuffix("^")
+    return validators.domain(domain) is True
 
 def datetime_sydney() -> str:
     """
