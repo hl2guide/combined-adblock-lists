@@ -6,8 +6,8 @@ Creates a combined text file of blocklist filters every hour using GitHub action
 # Downloads in parallel and then combines cosmetic filter lists into one text file.
 # It also REMOVES allow rules, comment lines and duplicate lines.
 
-# Version 1.0.16
-# Edited: 2026-11-01 18:57:52 +11:00
+# Version 1.0.17
+# Edited: 2026-12-12 18:28:54 +11:00
 
 # Generated using AI (duck.ai)
 # Tested on local PC and on GitHub
@@ -21,8 +21,16 @@ import time
 import urllib.request
 import sys
 import validators
+import whois
 
 start = time.perf_counter()
+
+def is_registered(domain: str) -> bool:
+    try:
+        w = whois.whois(domain)
+        return bool(w.domain_name)
+    except Exception:
+        return False
 
 def is_domain(line: str) -> bool:
     """ Returns a boolean for if a domain is in a valid format. """
@@ -300,6 +308,10 @@ LINES = set(LINE.strip() for LINE in COMBINED.splitlines()
                 not LINE.startswith("[uBlock") and
                 not LINE.startswith("﻿") and
                 not LINE.startswith("мв") and
+                not LINE.startswith("*") and
+                not LINE.startswith("/^") and
+                is_domain(LINE) and
+                is_registered(LINE) and
                 # Checks for invalid rules [new section: testing]
                 (len(LINE) > 5 and '.' in LINE) and
                 # not '.' not in LINE and
