@@ -1,44 +1,31 @@
-"""Check domains from a text file and remove invalid ones."""
-
-# NOT WORKING
+"""Checks domains from a text file and remove invalid ones."""
 
 import re
-import socket
-from concurrent.futures import ThreadPoolExecutor
-import glob
 
-def domain_exists(domain: str) -> bool:
-    """Check if a domain resolves to an IP address."""
+DOMAIN_RE = re.compile(
+    r'^(?!-)[a-zA-Z0-9-]{1,63}(?<!-)'   # each label: 1-63 alnum/hyphen, no leading/trailing hyphen
+    r'(\.(?!-)[a-zA-Z0-9-]{1,63}(?<!-))*'  # more labels
+    r'\.[a-zA-Z]{2,}$'                    # TLD: 2+ letters
+)
 
-    if is_valid_format(domain):
-        try:
-            socket.gethostbyname(domain)
-            return True
-        except (socket.gaierror, UnicodeError):
-            return False        
-    else:
-        return False
+TXT_FILES = [
+            'blocklist_combined_filterlist.txt_000.txt',
+            'blocklist_combined_filterlist.txt_001.txt',
+            'blocklist_combined_filterlist.txt_002.txt',
+            'blocklist_combined_filterlist.txt_003.txt',
+            'blocklist_combined_filterlist.txt_004.txt',
+            'blocklist_combined_filterlist.txt_005.txt',
+            'blocklist_combined_filterlist.txt_006.txt',
+            ]
 
-def is_valid_format(domain: str) -> bool:
-    """Check domain syntax (length, chars, structure)."""
-    if len(domain) > 253:
-        print(f"{domain} is invalid format")
-        return False
-    return bool(DOMAIN_RE.match(domain))
+for f in TXT_FILES:
+    with open(f, 'r', encoding="utf-8") as f:
+        lines = [line.strip() for line in f if line.strip()]
 
-DOMAIN_RE = re.compile(r'^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,6}$', re.IGNORECASE)
+    valid = [d for d in lines if DOMAIN_RE.match(d)]
 
-BLOCKLIST_FILES = glob.glob("blocklist_combined_filterlist.txt_*.txt")   
+    with open(f, 'w', encoding="utf-8") as f:
+        f.write('\n'.join(valid) + '\n')
 
-for b in BLOCKLIST_FILES:
-    print(f"Cleaning blocklist file: {b} ...")
-    with open(b, "r", encoding="utf-8") as f:
-        domains = [line.strip() for line in f if line.strip()]
-    with ThreadPoolExecutor(max_workers=100) as pool:
-        valid = [d for d, ok in zip(domains, pool.map(is_valid_format, domains)) if ok]
-    with open(b, "w", encoding="utf-8") as f:
-        f.write("\n".join(valid) + "\n")
-    print(f"Cleaned blocklist file: {b}")
-    print()
-print('Python script completed.')
-print()
+    print(f"{len(valid)}/{len(lines)} domains kept for {f}")
+    # print(f)
