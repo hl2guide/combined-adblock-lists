@@ -18,8 +18,8 @@ TXT_FILES = [
             'blocklist_combined_filterlist.txt_002.txt',
             'blocklist_combined_filterlist.txt_003.txt',
             'blocklist_combined_filterlist.txt_004.txt',
-            'blocklist_combined_filterlist.txt_005.txt',
-            'blocklist_combined_filterlist.txt_006.txt',
+            'blocklist_combined_filterlist.txt_005.txt'
+            # 'blocklist_combined_filterlist.txt_006.txt',
             ]
 
 for filepath in TXT_FILES:
