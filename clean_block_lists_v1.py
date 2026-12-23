@@ -6,6 +6,10 @@ DOMAIN_RE = re.compile(
     r'^(?!-)[a-zA-Z0-9-]{1,63}(?<!-)'   # each label: 1-63 alnum/hyphen, no leading/trailing hyphen
     r'(\.(?!-)[a-zA-Z0-9-]{1,63}(?<!-))*'  # more labels
     r'\.[a-zA-Z]{2,}$'                    # TLD: 2+ letters
+    r'(?:\|\|)?'
+    r'[a-zA-Z0-9*.-]+'
+    r'(?:\^|\|)?'
+    r'(?:\$[\w~=,|\'-]+)?'
 )
 
 TXT_FILES = [
