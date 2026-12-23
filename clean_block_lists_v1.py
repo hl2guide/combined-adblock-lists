@@ -18,7 +18,7 @@ TXT_FILES = [
             'blocklist_combined_filterlist.txt_006.txt',
             ]
 
-for filepath  in TXT_FILES:
+for filepath in TXT_FILES:
     with open(filepath, 'r', encoding="utf-8") as fh:
         lines = [line.strip() for line in fh if line.strip()]
 
