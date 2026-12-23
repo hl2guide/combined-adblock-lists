@@ -359,8 +359,8 @@ for LINE in LINES:
         #LINE = f"{PREFIX}{LINE}{SUFFIX}"  # Testing 2026-12-12 19:37:56 +11:00
         #LINE = LINE + "\n\r"
         # LINE = LINE.strip()
-        LINE = "||" + LINE if not LINE.startswith("||") else LINE
-        LINE = LINE + "^" if not LINE.endswith("^") else LINE
+        # LINE = "||" + LINE if not LINE.startswith("||") else LINE
+        # LINE = LINE + "^" if not LINE.endswith("^") else LINE
         SEEN.add(LINE)
         # 3 lines were here.. (|| related)
         UNIQUE_LINES.append(LINE)
